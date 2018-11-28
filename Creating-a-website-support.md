@@ -1,48 +1,11 @@
-To create a website support, you can use this template script and make it working for your website
+# Hey!
 
-```JavaScript
-/*
-Get Metadata from an episode of your website with Anilist Scrobbler
-(c) leonekmi 2017-2018
-*/
+If you know JS and you want to support another website (streaming site / library). You can use these snippets down below.
 
-function message() {
-    // here you can use jQuery to initialize the message, e.g. 
-    $('#somewhere').append('<div class="message">' + chrome.i18n.getMessage("appName") +' : <span id="anilist_scrobbler_notice">' + chrome.i18n.getMessage("starting") + '</span></div>')
-    // Notice : the starting message (chrome.i18n.getMessage("starting")) must be in a element with id "anilist_scrobbler_notice" to be changed later
-    return true;
-}
+## I want to create a support an anime streaming site (eg. Crunchyroll)
 
-function main() {
-    // Here put a regex to identify if we are on the anime player page or in another page such as news or the homepage
-    var regex = /https:\/\/www.animeyay.tv\/anime\/episode\/([a-zA-Z0-9-]+)\/([a-zA-Z0-9-]+)/;
+Follow steps on [this Gist](https://gist.github.com/leonekmi/eca3a5bf7ce4735280220e595304a8a8).
 
-    var isLoggedIn = false;
-    chrome.storage.local.get('access_token', function(items) {
-        if (typeof items['access_token'] == 'undefined') {
-            isLoggedIn = false;
-        } else {
-            isLoggedIn = true;
-        }
-        if (isLoggedIn == true) {
-            if (regex.test(document.documentURI)) {
-                var series_title = $('.episode_title').text(); // you must obtain the episode title by searching in DOM or by another way.
-                var episode_number = $('.episode_subtitle span span').text(); // same for the episode number
-                initScrobble(series_title, episode_number, message); // then launch initScrobble helper with this 3 things
-            }
-        }
-    });
-}
+## I want to create a support a library website (eg. Kitsu)
 
-$(window).on('load', function() {
-    chrome.storage.sync.get({
-        ignore_ay: false // change this with a 2 letters abbreviation of your website
-    }, function(items) {
-        if (items.ignore_ay == false) { // same here
-            main();
-        }
-    });
-});
-```
-
-Next, you must add an entry in settings to ignore this website and you can PR !
+Follow steps on [this Gist](https://gist.github.com/leonekmi/0dac600f27fdad92ab757aacebedf77d)
