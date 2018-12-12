@@ -1,1 +1,5 @@
-This wiki contains some pages, useful for developers or power users.
+# Hey!
+
+## Scrobbly <3 you!
+
+Thanks for your interest for Scrobbly. This wiki contains informations for users & developers.
