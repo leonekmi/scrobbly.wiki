@@ -1,0 +1,1 @@
+[FAQ](https://github.com/leonekmi/scrobbly/wiki/FAQ) · [Create website support](https://github.com/leonekmi/scrobbly/wiki/Creating-a-website-support)
